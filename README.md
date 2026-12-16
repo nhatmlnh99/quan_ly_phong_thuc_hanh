@@ -1,6 +1,6 @@
 # Hệ thống quản lý phòng thực hành và thiết bị
 
-Đồ án của **Nhóm 4**.
+Dự án của **Nhóm 4**.
 
 ## Thành viên
 1. Đặng Đức Anh
