@@ -12,8 +12,6 @@
 | Phạm Bùi Anh Đức | _(điền)_ |
 | Đỗ Gia Bảo | _(điền)_ |
 
-Gợi ý chia việc: wireframe, quy tắc validation, danh sách route, README, rà soát form, kiểm thử.
-
 ## Yêu cầu
 - XAMPP (Apache, PHP, MySQL/MariaDB)
 - Trình duyệt web
