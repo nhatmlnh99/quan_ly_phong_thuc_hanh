@@ -3,27 +3,21 @@
 Đồ án của **Nhóm 4**.
 
 ## Thành viên và phân công
-| Thành viên | Công việc Buổi 3 |
-|---|---|
-| Đặng Đức Anh | _(điền)_ |
-| Nguyễn Hà Khanh | _(điền)_ |
-| Nguyễn Vũ Thu Phương | _(điền)_ |
-| Đới Nhật Minh | Form báo hỏng và validation (`bao-hong.php`, `includes/validation.php`) |
-| Phạm Bùi Anh Đức | _(điền)_ |
-| Đỗ Gia Bảo | _(điền)_ |
-
-Gợi ý chia việc: wireframe, quy tắc validation, danh sách route, README, rà soát form, kiểm thử.
+| Thành viên | Công việc Buổi 3 | File phụ trách |
+|---|---|---|
+| Đặng Đức Anh | Rà soát và thống nhất giao diện trang chủ, liên kết đến các form chính của hệ thống | `index.php` |
+| Nguyễn Hà Khanh | Hoàn thiện giao diện (wireframe) màn hình danh sách phòng và thiết bị | `phong.php`, `thiet-bi.php` |
+| Nguyễn Vũ Thu Phương | Xác định quy tắc validation và nghiệp vụ cho form đặt lịch (ngày, ca, mục đích, không đặt ngày quá khứ) | `dat-lich.php` |
+| Đới Nhật Minh | Tích hợp form báo hỏng có validation an toàn (chuẩn hóa, mã hóa chống XSS, CSRF) | `bao-hong.php`, `includes/validation.php` |
+| Phạm Bùi Anh Đức | Xác định danh sách route dự kiến và quy tắc validation cho form đăng nhập | `dang-nhap.php`, `docs/routes.md` |
+| Đỗ Gia Bảo | Cập nhật README (form, validation, route, phân công) và hoàn thiện trang giới thiệu nhóm | `README.md`, `about.php` |
 
 ## Yêu cầu
 - XAMPP (Apache, PHP, MySQL/MariaDB)
 - Trình duyệt web
 
 ## Cách chạy project trên máy (local)
-1. Cài XAMPP.
-2. Trên GitHub, bấm **Code → Download ZIP** rồi giải nén.
-3. Đổi tên thư mục thành `quan-ly-phong-thuc-hanh` và chép vào `C:\xampp\htdocs\`.
-4. Mở XAMPP Control Panel, bấm **Start** ở **Apache** (và **MySQL** khi project có cơ sở dữ liệu).
-5. Mở http://localhost/quan-ly-phong-thuc-hanh/
+1. Mở http://localhost/quan-ly-phong-thuc-hanh/
 
 ## Cấu trúc thư mục
 | Đường dẫn | Nội dung |
