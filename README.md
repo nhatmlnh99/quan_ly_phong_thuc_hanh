@@ -9,7 +9,7 @@
 | Nguyễn Hà Khanh | Hoàn thiện wireframe cho các màn hình/form quan trọng | `docs/wireframe.md` (mục 1-3) |
 | Nguyễn Vũ Thu Phương | Xác định quy tắc validation cho từng trường dữ liệu và các quy tắc nghiệp vụ liên quan | `docs/validation-rules.md` |
 | Phạm Bùi Anh Đức | Tích hợp form báo hỏng có validation an toàn vào project | `bao-hong.php`, `includes/validation.php` |
-| Đỗ Gia Bảo | Xác định danh sách route dự kiến cho các chức năng chính | `docs/routes.md` |
+| Đỗ Gia Bảo | Xác định danh sách route dự kiến cho các chức năng chính | `docs/route.md` |
 | Đới Nhật Minh | Cập nhật README (form, validation, route, phân công) và kiểm thử form với dữ liệu đúng, thiếu, sai định dạng, HTML/JavaScript | `README.md`, `docs/kiem-thu.md` |
 
 ## Yêu cầu
