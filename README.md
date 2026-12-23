@@ -3,14 +3,14 @@
 Đồ án của **Nhóm 4**.
 
 ## Thành viên và phân công
-| Thành viên | Công việc Buổi 3 |
-|---|---|
-| Đặng Đức Anh | _(điền)_ |
-| Nguyễn Hà Khanh | _(điền)_ |
-| Nguyễn Vũ Thu Phương | _(điền)_ |
-| Đới Nhật Minh | Form báo hỏng và validation (`bao-hong.php`, `includes/validation.php`) |
-| Phạm Bùi Anh Đức | _(điền)_ |
-| Đỗ Gia Bảo | _(điền)_ |
+| Thành viên | Công việc Buổi 3 | File phụ trách |
+|---|---|---|
+| Đặng Đức Anh | Rà soát và thống nhất các form chính của hệ thống (đăng nhập, đặt lịch, thêm thiết bị, báo hỏng) | `docs/wireframe.md` |
+| Nguyễn Hà Khanh | Hoàn thiện wireframe cho các màn hình/form quan trọng | `docs/wireframe.md` (mục 1-3) |
+| Nguyễn Vũ Thu Phương | Xác định quy tắc validation cho từng trường dữ liệu và các quy tắc nghiệp vụ liên quan | `docs/validation-rules.md` |
+| Đới Nhật Minh | Tích hợp form báo hỏng có validation an toàn vào project | `bao-hong.php`, `includes/validation.php` |
+| Phạm Bùi Anh Đức | Xác định danh sách route dự kiến cho các chức năng chính | `docs/routes.md` |
+| Đỗ Gia Bảo | Cập nhật README (form, validation, route, phân công) và kiểm thử form với dữ liệu đúng, thiếu, sai định dạng, HTML/JavaScript | `README.md`, `docs/kiem-thu.md` |
 
 ## Yêu cầu
 - XAMPP (Apache, PHP, MySQL/MariaDB)
