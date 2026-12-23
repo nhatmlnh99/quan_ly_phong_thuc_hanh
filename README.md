@@ -1,14 +1,18 @@
 # Hệ thống quản lý phòng thực hành và thiết bị
 
-Dự án của **Nhóm 4**.
+Đồ án của **Nhóm 4**.
 
-## Thành viên
-1. Đặng Đức Anh
-2. Nguyễn Hà Khanh
-3. Nguyễn Vũ Thu Phương
-4. Đới Nhật Minh
-5. Phạm Bùi Anh Đức
-6. Đỗ Gia Bảo
+## Thành viên và phân công
+| Thành viên | Công việc Buổi 3 |
+|---|---|
+| Đặng Đức Anh | _(điền)_ |
+| Nguyễn Hà Khanh | _(điền)_ |
+| Nguyễn Vũ Thu Phương | _(điền)_ |
+| Đới Nhật Minh | Form báo hỏng và validation (`bao-hong.php`, `includes/validation.php`) |
+| Phạm Bùi Anh Đức | _(điền)_ |
+| Đỗ Gia Bảo | _(điền)_ |
+
+Gợi ý chia việc: wireframe, quy tắc validation, danh sách route, README, rà soát form, kiểm thử.
 
 ## Yêu cầu
 - XAMPP (Apache, PHP, MySQL/MariaDB)
@@ -19,17 +23,31 @@ Dự án của **Nhóm 4**.
 2. Trên GitHub, bấm **Code → Download ZIP** rồi giải nén.
 3. Đổi tên thư mục thành `quan-ly-phong-thuc-hanh` và chép vào `C:\xampp\htdocs\`.
 4. Mở XAMPP Control Panel, bấm **Start** ở **Apache** (và **MySQL** khi project có cơ sở dữ liệu).
-5. Mở trình duyệt: http://localhost/quan-ly-phong-thuc-hanh/
+5. Mở http://localhost/quan-ly-phong-thuc-hanh/
 
 ## Cấu trúc thư mục
 | Đường dẫn | Nội dung |
 |---|---|
 | `index.php` | Trang chủ (hiện chuyển đến trang giới thiệu) |
 | `about.php` | Giới thiệu nhóm và đề tài |
+| `bao-hong.php` | Form báo hỏng thiết bị (có validation an toàn) |
+| `includes/validation.php` | Hàm chuẩn hóa, kiểm tra dữ liệu, mã hóa đầu ra |
 | `assets/` | CSS, JavaScript, hình ảnh |
-| `includes/` | Phần dùng chung (header, footer) |
 | `config/` | Cấu hình kết nối cơ sở dữ liệu |
 | `database/` | File SQL |
+| `docs/` | Wireframe, quy tắc validation, danh sách route |
+
+## Form đã tích hợp: Báo hỏng thiết bị
+Mở http://localhost/quan-ly-phong-thuc-hanh/bao-hong.php
+- Kiểm tra dữ liệu phía server cho 7 trường
+- Hiện lỗi tại từng trường, giữ lại dữ liệu đã nhập khi có lỗi
+- Chuẩn hóa đầu vào, mã hóa đầu ra chống XSS, mã CSRF
+- Chưa lưu cơ sở dữ liệu
+
+## Tài liệu thiết kế
+- [Wireframe](docs/wireframe.md)
+- [Quy tắc validation](docs/validation-rules.md)
+- [Route dự kiến](docs/routes.md)
 
 ## Trạng thái
-Đang ở giai đoạn khởi tạo, chưa có cơ sở dữ liệu.
+Đã xong: cấu trúc, trang giới thiệu, form báo hỏng. Chưa làm: cơ sở dữ liệu, đăng nhập, các chức năng còn lại.
