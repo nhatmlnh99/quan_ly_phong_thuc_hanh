@@ -16,12 +16,8 @@
 - XAMPP (Apache, PHP, MySQL/MariaDB)
 - Trình duyệt web
 
-## Cách chạy project trên máy (local)
-1. Cài XAMPP.
-2. Trên GitHub, bấm **Code → Download ZIP** rồi giải nén.
-3. Đổi tên thư mục thành `quan-ly-phong-thuc-hanh` và chép vào `C:\xampp\htdocs\`.
-4. Mở XAMPP Control Panel, bấm **Start** ở **Apache** (và **MySQL** khi project có cơ sở dữ liệu).
-5. Mở http://localhost/quan-ly-phong-thuc-hanh/
+## Chạy project trên máy (local)
+Mở http://localhost/quan-ly-phong-thuc-hanh/
 
 ## Cấu trúc thư mục
 | Đường dẫn | Nội dung |
