@@ -1,8 +1,9 @@
 <?php
 session_start();
 require __DIR__ . '/includes/validation.php';
+require __DIR__ . '/includes/data.php';
 
-$dsPhong = ['Phòng A101', 'Phòng A102', 'Phòng B201', 'Phòng B202'];
+$dsPhong = array_column($PHONG, 'ten');
 $dsMucDo = ['Nhẹ', 'Trung bình', 'Nghiêm trọng'];
 
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
@@ -25,75 +26,78 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 function loi(array $err, string $k): string {
     return isset($err[$k]) ? '<span class="loi">' . e($err[$k]) . '</span>' : '';
 }
+$nhan = ['ho_ten'=>'Họ tên','ma_so'=>'Mã số','email'=>'Email','phong'=>'Phòng','thiet_bi'=>'Thiết bị','muc_do'=>'Mức độ','mo_ta'=>'Mô tả'];
+$giu = $thanhCong ? array_map(fn() => '', $data) : $data; // làm trống form sau khi gửi thành công
+
+$tieuDe = 'Báo hỏng thiết bị'; $trang = 'bao-hong';
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Báo hỏng thiết bị</title>
-<style>
-body{font-family:Arial,sans-serif;max-width:600px;margin:30px auto;padding:0 16px;line-height:1.5}
-label{display:block;margin-top:12px;font-weight:bold}
-input[type=text],input[type=email],select,textarea{width:100%;padding:8px;box-sizing:border-box}
-.loi{color:#c0392b;font-size:14px;font-weight:normal}
-.ok{background:#e8f6ec;border:1px solid #2e8b57;padding:12px}
-button{margin-top:16px;padding:10px 20px}
-</style>
-</head>
-<body>
-<h1>Báo hỏng thiết bị</h1>
+<h1 class="tc">Báo hỏng thiết bị</h1>
+<p class="lead tc">Mục có dấu * là bắt buộc.</p>
+
 <?php if ($thanhCong): ?>
-  <div class="ok">
-    <p><strong>Đã ghi nhận báo cáo</strong> (chưa lưu cơ sở dữ liệu).</p>
-    <ul>
-      <?php foreach ($data as $k => $v): ?>
-        <li><?= e($k) ?>: <?= nl2br(e($v)) ?></li>
-      <?php endforeach; ?>
-    </ul>
-  </div>
+<div class="thongbao ok form-wide">
+    <strong>Đã ghi nhận báo cáo</strong> (chưa lưu cơ sở dữ liệu).
+    <ul><?php foreach ($data as $k => $v): ?><li><?= e($nhan[$k]) ?>: <?= nl2br(e($v)) ?></li><?php endforeach; ?></ul>
+</div>
 <?php endif; ?>
-<form method="post" action="" novalidate>
+
+<form class="form form-wide form-grid card" method="post" action="" novalidate>
   <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
 
-  <label for="ho_ten">Họ tên *</label>
-  <input type="text" id="ho_ten" name="ho_ten" maxlength="50" value="<?= e($thanhCong ? '' : $data['ho_ten']) ?>">
-  <?= loi($err, 'ho_ten') ?>
+  <div class="f">
+    <label for="ho_ten">Họ tên *</label>
+    <input type="text" id="ho_ten" name="ho_ten" maxlength="50" value="<?= e($giu['ho_ten']) ?>">
+    <?= loi($err, 'ho_ten') ?>
+  </div>
 
-  <label for="ma_so">Mã số sinh viên *</label>
-  <input type="text" id="ma_so" name="ma_so" maxlength="12" value="<?= e($thanhCong ? '' : $data['ma_so']) ?>">
-  <?= loi($err, 'ma_so') ?>
+  <div class="f">
+    <label for="ma_so">Mã số sinh viên *</label>
+    <input type="text" id="ma_so" name="ma_so" maxlength="12" value="<?= e($giu['ma_so']) ?>">
+    <?= loi($err, 'ma_so') ?>
+  </div>
 
-  <label for="email">Email *</label>
-  <input type="email" id="email" name="email" maxlength="100" value="<?= e($thanhCong ? '' : $data['email']) ?>">
-  <?= loi($err, 'email') ?>
+  <div class="f">
+    <label for="email">Email *</label>
+    <input type="email" id="email" name="email" maxlength="100" value="<?= e($giu['email']) ?>">
+    <?= loi($err, 'email') ?>
+  </div>
 
-  <label for="phong">Phòng *</label>
-  <select id="phong" name="phong">
-    <option value="">-- Chọn phòng --</option>
-    <?php foreach ($dsPhong as $p): ?>
-      <option value="<?= e($p) ?>" <?= (!$thanhCong && $data['phong'] === $p) ? 'selected' : '' ?>><?= e($p) ?></option>
-    <?php endforeach; ?>
-  </select>
-  <?= loi($err, 'phong') ?>
+  <div class="f">
+    <label for="phong">Phòng *</label>
+    <select id="phong" name="phong">
+      <option value="">-- Chọn phòng --</option>
+      <?php foreach ($dsPhong as $p): ?>
+        <option value="<?= e($p) ?>" <?= $giu['phong'] === $p ? 'selected' : '' ?>><?= e($p) ?></option>
+      <?php endforeach; ?>
+    </select>
+    <?= loi($err, 'phong') ?>
+  </div>
 
-  <label for="thiet_bi">Tên thiết bị *</label>
-  <input type="text" id="thiet_bi" name="thiet_bi" maxlength="100" value="<?= e($thanhCong ? '' : $data['thiet_bi']) ?>">
-  <?= loi($err, 'thiet_bi') ?>
+  <div class="f">
+    <label for="thiet_bi">Tên thiết bị *</label>
+    <input type="text" id="thiet_bi" name="thiet_bi" maxlength="100" value="<?= e($giu['thiet_bi']) ?>">
+    <?= loi($err, 'thiet_bi') ?>
+  </div>
 
-  <label>Mức độ *</label>
-  <?php foreach ($dsMucDo as $m): ?>
-    <label style="font-weight:normal;display:inline-block;margin-right:12px">
-      <input type="radio" name="muc_do" value="<?= e($m) ?>" <?= (!$thanhCong && $data['muc_do'] === $m) ? 'checked' : '' ?>> <?= e($m) ?>
-    </label>
-  <?php endforeach; ?>
-  <?= loi($err, 'muc_do') ?>
+  <div class="f">
+    <label>Mức độ *</label>
+    <div class="radios">
+      <?php foreach ($dsMucDo as $m): ?>
+        <label class="opt"><input type="radio" name="muc_do" value="<?= e($m) ?>" <?= $giu['muc_do'] === $m ? 'checked' : '' ?>> <?= e($m) ?></label>
+      <?php endforeach; ?>
+    </div>
+    <?= loi($err, 'muc_do') ?>
+  </div>
 
-  <label for="mo_ta">Mô tả sự cố *</label>
-  <textarea id="mo_ta" name="mo_ta" rows="5" maxlength="500"><?= e($thanhCong ? '' : $data['mo_ta']) ?></textarea>
-  <?= loi($err, 'mo_ta') ?>
+  <div class="f full">
+    <label for="mo_ta">Mô tả sự cố *</label>
+    <textarea id="mo_ta" name="mo_ta" rows="3" maxlength="500"><?= e($giu['mo_ta']) ?></textarea>
+    <?= loi($err, 'mo_ta') ?>
+  </div>
 
-  <button type="submit">Gửi báo cáo</button>
+  <div class="f full tc">
+    <button class="btn" type="submit">Gửi báo cáo</button>
+  </div>
 </form>
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>

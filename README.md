@@ -3,28 +3,38 @@
 Đồ án của **Nhóm 4**.
 
 ## Thành viên và phân công
-| Thành viên | Công việc Buổi 3 | File phụ trách |
-|---|---|---|
-| Đặng Đức Anh | Rà soát và thống nhất các form chính của hệ thống (đăng nhập, đặt lịch, thêm thiết bị, báo hỏng) | `docs/wireframe.md` |
-| Nguyễn Hà Khanh | Hoàn thiện wireframe cho các màn hình/form quan trọng | `docs/wireframe.md` (mục 1-3) |
-| Nguyễn Vũ Thu Phương | Xác định quy tắc validation cho từng trường dữ liệu và các quy tắc nghiệp vụ liên quan | `docs/validation-rules.md` |
-| Phạm Bùi Anh Đức | Tích hợp form báo hỏng có validation an toàn vào project | `bao-hong.php`, `includes/validation.php` |
-| Đỗ Gia Bảo | Xác định danh sách route dự kiến cho các chức năng chính | `docs/route.md` |
-| Đới Nhật Minh | Cập nhật README (form, validation, route, phân công) và kiểm thử form với dữ liệu đúng, thiếu, sai định dạng, HTML/JavaScript | `README.md`, `docs/kiem-thu.md` |
+| Thành viên | Công việc Buổi 3 |
+|---|---|
+| Đặng Đức Anh | _(điền)_ |
+| Nguyễn Hà Khanh | _(điền)_ |
+| Nguyễn Vũ Thu Phương | _(điền)_ |
+| Đới Nhật Minh | Form báo hỏng và validation (`bao-hong.php`, `includes/validation.php`) |
+| Phạm Bùi Anh Đức | _(điền)_ |
+| Đỗ Gia Bảo | _(điền)_ |
+
+Gợi ý chia việc: wireframe, quy tắc validation, danh sách route, README, rà soát form, kiểm thử.
 
 ## Yêu cầu
 - XAMPP (Apache, PHP, MySQL/MariaDB)
 - Trình duyệt web
 
-## Chạy project trên máy (local)
-Mở http://localhost/quan-ly-phong-thuc-hanh/
+## Cách chạy project trên máy (local)
+1. Cài XAMPP.
+2. Trên GitHub, bấm **Code → Download ZIP** rồi giải nén.
+3. Đổi tên thư mục thành `quan-ly-phong-thuc-hanh` và chép vào `C:\xampp\htdocs\`.
+4. Mở XAMPP Control Panel, bấm **Start** ở **Apache** (và **MySQL** khi project có cơ sở dữ liệu).
+5. Mở http://localhost/quan-ly-phong-thuc-hanh/
 
 ## Cấu trúc thư mục
 | Đường dẫn | Nội dung |
 |---|---|
-| `index.php` | Trang chủ (hiện chuyển đến trang giới thiệu) |
+| `index.php` | Trang chủ (thống kê, lịch sắp tới) |
+| `phong.php`, `thiet-bi.php` | Danh sách phòng, thiết bị (dữ liệu mẫu) |
+| `dat-lich.php`, `dang-nhap.php` | Giao diện đặt lịch, đăng nhập (chưa xử lý) |
 | `about.php` | Giới thiệu nhóm và đề tài |
 | `bao-hong.php` | Form báo hỏng thiết bị (có validation an toàn) |
+| `includes/header.php`, `footer.php` | Khung giao diện dùng chung |
+| `includes/data.php` | Dữ liệu mẫu, sẽ thay bằng MySQL |
 | `includes/validation.php` | Hàm chuẩn hóa, kiểm tra dữ liệu, mã hóa đầu ra |
 | `assets/` | CSS, JavaScript, hình ảnh |
 | `config/` | Cấu hình kết nối cơ sở dữ liệu |
@@ -44,4 +54,4 @@ Mở http://localhost/quan-ly-phong-thuc-hanh/bao-hong.php
 - [Route dự kiến](docs/routes.md)
 
 ## Trạng thái
-Đã xong: cấu trúc, trang giới thiệu, form báo hỏng. Chưa làm: cơ sở dữ liệu, đăng nhập, các chức năng còn lại.
+Đã xong: giao diện các trang chính, form báo hỏng. Chưa làm: cơ sở dữ liệu, đăng nhập, xử lý đặt lịch.
