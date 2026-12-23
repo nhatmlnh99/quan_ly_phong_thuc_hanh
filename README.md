@@ -8,9 +8,9 @@
 | Đặng Đức Anh | Rà soát và thống nhất giao diện trang chủ, liên kết đến các form chính của hệ thống | `index.php` |
 | Nguyễn Hà Khanh | Hoàn thiện giao diện (wireframe) màn hình danh sách phòng và thiết bị | `phong.php`, `thiet-bi.php` |
 | Nguyễn Vũ Thu Phương | Xác định quy tắc validation và nghiệp vụ cho form đặt lịch (ngày, ca, mục đích, không đặt ngày quá khứ) | `dat-lich.php` |
-| Đới Nhật Minh | Tích hợp form báo hỏng có validation an toàn (chuẩn hóa, mã hóa chống XSS, CSRF) | `bao-hong.php`, `includes/validation.php` |
+| Đỗ Gia Bảo | Tích hợp form báo hỏng có validation an toàn (chuẩn hóa, mã hóa chống XSS, CSRF) | `bao-hong.php`, `includes/validation.php` |
 | Phạm Bùi Anh Đức | Xác định danh sách route dự kiến và quy tắc validation cho form đăng nhập | `dang-nhap.php`, `docs/routes.md` |
-| Đỗ Gia Bảo | Cập nhật README (form, validation, route, phân công) và hoàn thiện trang giới thiệu nhóm | `README.md`, `about.php` |
+| Đới Nhật Minh | Cập nhật README (form, validation, route, phân công) và hoàn thiện trang giới thiệu nhóm | `README.md`, `about.php` |
 
 ## Yêu cầu
 - XAMPP (Apache, PHP, MySQL/MariaDB)
