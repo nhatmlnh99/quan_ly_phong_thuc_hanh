@@ -1,51 +1,33 @@
-# Hệ thống quản lý phòng thực hành và thiết bị
+## Cơ sở dữ liệu
+Database `quan_ly_phong_thuc_hanh` gồm **6 bảng**: `nguoi_dung`, `phong`, `loai_thiet_bi`, `thiet_bi`, `lich_dat_phong`, `bao_hong`.
 
-Đồ án của **Nhóm 4**.
+![Sơ đồ ERD](docs/erd.png)
 
-## Thành viên và phân công
-| Thành viên | Công việc Buổi 3 | File phụ trách |
+- Chi tiết bảng, field, quan hệ: [docs/csdl.md](docs/csdl.md)
+- Kết quả kiểm thử script: [docs/kiem-thu-csdl.md](docs/kiem-thu-csdl.md)
+- Mã nguồn sơ đồ: [docs/erd.mmd](docs/erd.mmd)
+
+### Hướng dẫn chạy script
+**Cách 1: phpMyAdmin**
+1. Bật **Apache** và **MySQL** trong XAMPP, mở http://localhost/phpmyadmin
+2. Chọn tab **Import**, chọn file `database/schema.sql`, bấm **Import**.
+3. Làm tương tự với `database/seed.sql`.
+
+**Cách 2: dòng lệnh**
+```
+C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < database\schema.sql
+C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < database\seed.sql
+```
+Phải chạy `schema.sql` **trước**. File này tự xóa và tạo lại database, nên dữ liệu cũ sẽ mất.
+
+Tài khoản mẫu: `admin`, `gv_hung`, `nhat_minh`... mật khẩu chung `Matkhau@123`.
+
+## Phân công Buổi 4
+| Thành viên | Công việc | File phụ trách |
 |---|---|---|
-| Đặng Đức Anh | Rà soát và thống nhất giao diện trang chủ, liên kết đến các form chính của hệ thống | `index.php` |
-| Nguyễn Hà Khanh | Hoàn thiện giao diện (wireframe) màn hình danh sách phòng và thiết bị | `phong.php`, `thiet-bi.php` |
-| Nguyễn Vũ Thu Phương | Xác định quy tắc validation và nghiệp vụ cho form đặt lịch (ngày, ca, mục đích, không đặt ngày quá khứ) | `dat-lich.php` |
-| Đỗ Gia Bảo | Tích hợp form báo hỏng có validation an toàn (chuẩn hóa, mã hóa chống XSS, CSRF) | `bao-hong.php`, `includes/validation.php` |
-| Phạm Bùi Anh Đức | Xác định danh sách route dự kiến và quy tắc validation cho form đăng nhập | `dang-nhap.php`, `docs/routes.md` |
-| Đới Nhật Minh | Cập nhật README (form, validation, route, phân công) và hoàn thiện trang giới thiệu nhóm | `README.md`, `about.php` |
-
-## Yêu cầu
-- XAMPP (Apache, PHP, MySQL/MariaDB)
-- Trình duyệt web
-
-## Cách chạy project trên máy (local)
-1. Mở http://localhost/quan-ly-phong-thuc-hanh/
-
-## Cấu trúc thư mục
-| Đường dẫn | Nội dung |
-|---|---|
-| `index.php` | Trang chủ (thống kê, lịch sắp tới) |
-| `phong.php`, `thiet-bi.php` | Danh sách phòng, thiết bị (dữ liệu mẫu) |
-| `dat-lich.php`, `dang-nhap.php` | Giao diện đặt lịch, đăng nhập (chưa xử lý) |
-| `about.php` | Giới thiệu nhóm và đề tài |
-| `bao-hong.php` | Form báo hỏng thiết bị (có validation an toàn) |
-| `includes/header.php`, `footer.php` | Khung giao diện dùng chung |
-| `includes/data.php` | Dữ liệu mẫu, sẽ thay bằng MySQL |
-| `includes/validation.php` | Hàm chuẩn hóa, kiểm tra dữ liệu, mã hóa đầu ra |
-| `assets/` | CSS, JavaScript, hình ảnh |
-| `config/` | Cấu hình kết nối cơ sở dữ liệu |
-| `database/` | File SQL |
-| `docs/` | Wireframe, quy tắc validation, danh sách route |
-
-## Form đã tích hợp: Báo hỏng thiết bị
-Mở http://localhost/quan-ly-phong-thuc-hanh/bao-hong.php
-- Kiểm tra dữ liệu phía server cho 7 trường
-- Hiện lỗi tại từng trường, giữ lại dữ liệu đã nhập khi có lỗi
-- Chuẩn hóa đầu vào, mã hóa đầu ra chống XSS, mã CSRF
-- Chưa lưu cơ sở dữ liệu
-
-## Tài liệu thiết kế
-- [Wireframe](docs/wireframe.md)
-- [Quy tắc validation](docs/validation-rules.md)
-- [Route dự kiến](docs/routes.md)
-
-## Trạng thái
-Đã xong: giao diện các trang chính, form báo hỏng. Chưa làm: cơ sở dữ liệu, đăng nhập, xử lý đặt lịch.
+| Đặng Đức Anh | Chốt ERD nhóm | `docs/erd.mmd`, `docs/erd.png` |
+| Nguyễn Hà Khanh | Tạo dữ liệu mẫu | `database/seed.sql` |
+| Nguyễn Vũ Thu Phương | Chốt danh sách bảng/field tối thiểu | `docs/csdl.md` |
+| Đới Nhật Minh | Tạo schema: khóa chính, foreign key, UNIQUE cần thiết | `database/schema.sql` |
+| Phạm Bùi Anh Đức | Chạy thử script và ghi kết quả kiểm thử | `docs/kiem-thu-csdl.md` |
+| Đỗ Gia Bảo | Cập nhật README: mô tả CSDL, ảnh ERD, hướng chạy script | `README.md` |
